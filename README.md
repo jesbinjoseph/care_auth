@@ -84,6 +84,19 @@ Create an OpenID Connect client with:
 
 Nothing else is provider-specific.
 
+### Example: Pocket ID
+
+Tested end to end with Pocket ID v3.1.0. The user signs in at Pocket ID with a passkey, so CARE users get passkey sign-in without a separate passkey plug.
+
+- Create the client through Pocket ID's admin API, or in **Administration → OIDC Clients**:
+  - callback URL as above;
+  - **PKCE on**, **public client off**;
+  - optionally **group-restricted** to a group such as `care-users`, so only its members can use CARE.
+- Provider entry: `{"slug": "pocket-id", "name": "Pocket ID", "issuer": "https://id.example.org", "client_id": "care", "client_secret_env": "CARE_SSO_POCKET_ID_SECRET"}`. The issuer is `APP_URL`, with no trailing slash.
+- Pocket ID sends `email_verified` from each user's **Email verified** flag. Admin-created users start unverified, so mark the email verified, or they get `email_not_verified`.
+- A non-member of a restricted client sees Pocket ID's own "You're not allowed to access this service" and is never sent back to CARE signed in.
+- If a Pocket ID user is deleted and recreated, it gets a new `sub`, and CARE refuses it with `account_already_linked`. Remove the old identity in Django admin (**Care auth → SSO identities**) first.
+
 ## Account lifecycle
 
 - **Disabling a user in CARE** (`is_active = false`) blocks SSO sign-in and makes CARE reject their existing tokens immediately. Deleted users can't sign in with SSO either.
