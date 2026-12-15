@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "care_auth"
+version = "0.1.0"
+description = "Single sign-on (OpenID Connect) for CARE 3.1, with any provider."
+readme = "README.md"
+authors = [
+  {name = "Jesbin Joseph"}
+]
+license = {text = "MIT"}
+dependencies = [
+    "django",
+    "djangorestframework",
+    # Both already ship with care; left unpinned so care's pins decide.
+    "authlib",
+    "requests",
+]
+requires-python = ">= 3.10"
+
+[project.optional-dependencies]
+test = [
+    "ruff",  # linting
+]
+
+[project.urls]
+bugs = "https://github.com/jesbinjoseph/care_auth/issues"
+homepage = "https://github.com/jesbinjoseph/care_auth"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/care_auth/tests/*" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["care_auth"]
+known-third-party = ["care", "config"]
